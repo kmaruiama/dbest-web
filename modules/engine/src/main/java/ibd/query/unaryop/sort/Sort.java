@@ -87,13 +87,13 @@ public class Sort extends UnaryOperation {
                         tuples.add(tuple);
 
                     }
-                    QueryStats.MEMORY_USED+=tuples.size()*tupleSize;
+                    QueryStats.MEMORY_USED.add(tuples.size()*tupleSize);
                     Comparator comparator = createComparator();
                     if (!ascending)
                         comparator = Collections.reverseOrder(comparator);
                     Collections.sort(tuples, comparator);
                     
-                    ibd.query.QueryStats.SORT_TUPLES+=tuples.size();
+                    ibd.query.QueryStats.SORT_TUPLES.add(tuples.size());
 
                 } catch (Exception ex) {
                     Logger.getLogger(Sort.class.getName()).log(Level.SEVERE, null, ex);
