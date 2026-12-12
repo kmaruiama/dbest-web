@@ -8,6 +8,8 @@ import java.io.DataInputStream;
 import java.io.DataOutputStream;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
@@ -693,6 +695,56 @@ int i = (result != -1) ? result : left;
     @Override
     public AllKeysIterator searchAllIterator() {
         return new AllKeysIterator(this);
+    }
+
+    public AllKeysIterator searchRangeIterator(int part, int parts) {
+        int endLeafID = part + 1 == parts ? -1 : firstLeafOfPart(part + 1, parts);
+        return new AllKeysIterator(this, firstLeafOfPart(part, parts), endLeafID);
+    }
+
+    private int firstLeafOfPart(int part, int parts) {
+        if (getFirstLeafID() == -1) {
+            return -1;
+        }
+        int id = getRootID() == -1 ? getFirstLeafID() : getRootID();
+        Node node = getNode(id);
+        while (node instanceof InternalNode internal) {
+            int child = part * internal.degree / parts;
+            part = part * internal.degree % parts;
+            id = internal.childPointersIDs[child];
+            node = getNode(id);
+        }
+        return id;
+    }
+
+    public PartKeysIterator searchInterleavedIterator(int part, int parts) {
+        return new PartKeysIterator(this, chunkStarts(), part, parts);
+    }
+
+    private int[] chunkStarts() {
+        if (getRootID() == -1) {
+            return getFirstLeafID() == -1 ? new int[0] : new int[]{getFirstLeafID()};
+        }
+        List<Integer> parents = List.of(getRootID());
+        while (getNode(((InternalNode) getNode(parents.get(0))).childPointersIDs[0]) instanceof InternalNode) {
+            List<Integer> children = new ArrayList<>();
+            for (int id : parents) {
+                InternalNode node = (InternalNode) getNode(id);
+                children.addAll(Arrays.asList(node.childPointersIDs).subList(0, node.degree));
+            }
+            parents = children;
+        }
+        List<Integer> starts = new ArrayList<>();
+        int leaf = 0;
+        for (int id : parents) {
+            InternalNode node = (InternalNode) getNode(id);
+            for (int i = 0; i < node.degree; i++, leaf++) {
+                if (leaf % PartKeysIterator.CHUNK == 0) {
+                    starts.add(node.childPointersIDs[i]);
+                }
+            }
+        }
+        return starts.stream().mapToInt(Integer::intValue).toArray();
     }
 
     public EqualKeyIterator equalKeyIterator(Key key) {

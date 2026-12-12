@@ -83,6 +83,10 @@ public class BTreeTable extends Table {
 
     }
 
+    public PartRowsIterator getPartRecordsIterator(int part, int parts, boolean interleaved) {
+        return new PartRowsIterator(tree, part, parts, interleaved);
+    }
+
     @Override
     public String getName() {
         return name;

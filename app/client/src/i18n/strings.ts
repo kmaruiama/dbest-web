@@ -259,6 +259,7 @@ export const strings: Record<string, Record<Lang, string>> = {
   },
   "category.Sets": { "en-US": "Sets", "pt-BR": "Conjuntos" },
   "category.Boolean": { "en-US": "Boolean", "pt-BR": "Booleanos" },
+  "category.Parallel": { "en-US": "Parallel", "pt-BR": "Paralelismo" },
   "op.aggregation": { "en-US": "Aggregation", "pt-BR": "Agregação" },
   "opDesc.aggregation": {
     "en-US": "Groups tuples and computes aggregate functions (sum, count, …).",
@@ -592,6 +593,30 @@ export const strings: Record<string, Record<Lang, string>> = {
       "Join keeping all right tuples; unmatched left columns become null.",
     "pt-BR":
       "Junção que mantém todas as tuplas da direita; colunas da esquerda sem correspondência ficam nulas.",
+  },
+  "op.gather": { "en-US": "Gather", "pt-BR": "Gather" },
+  "opDesc.gather": {
+    "en-US":
+      "Splits the read of the parallel table across several threads and returns tuples in the order they arrive.",
+    "pt-BR":
+      "Divide a leitura da tabela paralela entre várias threads e devolve as tuplas na ordem em que chegam.",
+  },
+  "op.gatherMerge": { "en-US": "Gather Merge", "pt-BR": "Gather Merge" },
+  "opDesc.gatherMerge": {
+    "en-US":
+      "Splits the read of the parallel table across several threads and returns tuples in primary-key order.",
+    "pt-BR":
+      "Divide a leitura da tabela paralela entre várias threads e devolve as tuplas pela ordem da chave primária.",
+  },
+  "field.gather.threads": { "en-US": "Threads", "pt-BR": "Threads" },
+  "field.gather.merge": {
+    "en-US": "Keep primary key order",
+    "pt-BR": "Manter a ordem da chave primária",
+  },
+  "op.table": { "en-US": "Table", "pt-BR": "Tabela" },
+  "field.table.parallel": {
+    "en-US": "Parallel scan (split by a Gather)",
+    "pt-BR": "Leitura paralela (dividida por um Gather)",
   },
   "op.scan": { "en-US": "Scan", "pt-BR": "Varredura" },
   "opDesc.scan": {
